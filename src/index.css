@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #F8F6F1;
+  --color-paper-muted: #EDE9E0;
+  --color-sheet: #FFFFFF;
+  --color-rule: #D8D1C5;
+  --color-rule-light: #E6E1D7;
+  --color-ink: #181615;
+  --color-ink-secondary: #4B4640;
+  --color-ink-muted: #6B655D;
+  --color-lapis: #1B3B6F;
+  --color-lapis-hover: #142D56;
+  --color-lapis-tint: #EEF2F8;
+  --color-bronze: #8B6A3E;
+  --color-forest: #1E4D3B;
+  --color-oxblood: #7F2F2F;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.drop-cap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.35rem;
+  line-height: 0.82;
+  font-weight: 500;
+  float: left;
+  padding-right: 0.55rem;
+  padding-top: 0.18rem;
+  color: var(--color-lapis);
+}
+
+.monograph-shadow {
+  box-shadow: 0 1px 2px rgba(24, 22, 21, 0.04), 0 14px 36px -18px rgba(24, 22, 21, 0.12);
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.6in 0.65in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #181615 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-reset {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

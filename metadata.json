@@ -1,0 +1,6 @@
+{
+  "name": "Folio Strategy",
+  "description": "Deep research intelligence business plan generator that turns any business URL into a comprehensive strategic report with market analysis, growth insights, and instant PDF export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
